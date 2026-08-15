@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AOFMOKA — Wear the Impossible</title>
+    <meta name="description" content="Explore AOFMOKA UV-reactive wearable art and purchase the exact design securely on Amazon." />
+    <meta property="og:title" content="AOFMOKA — Wear the Impossible" />
+    <meta property="og:description" content="UV-reactive wearable art. Explore the collection and shop the exact design on Amazon." />
+    <meta property="og:image" content="https://tootooki.github.io/aofmoka-product-website-v30/og.png" />
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css?v=19" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="header-bar" href="#top" aria-label="AOFMOKA home">
+        <span class="header-logo"><img src="./brand/aofmoka-color-symbols-no-text.png" alt="AOFMOKA" /></span>
+      </a>
+    </header>
+
+    <main id="top">
+      <section class="collection" id="collection" aria-label="AOFMOKA product collection">
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <div id="size-popover" class="size-popover" role="dialog" aria-label="Choose a size" hidden>
+      <div class="popover-label">
+        <span class="popover-badge-line">
+          <span class="popover-prefix">available at</span>
+          <span class="amazon-lockup" role="img" aria-label="Amazon">
+            <img class="amazon-word" src="./brand/amazon-word-white.svg" alt="" aria-hidden="true" />
+            <img class="amazon-smile" src="./brand/amazon-smile-orange.svg" alt="" aria-hidden="true" />
+          </span>
+        </span>
+      </div>
+      <div id="popover-sizes" class="popover-sizes"></div>
+    </div>
+
+    <script src="./products.js?v=6"></script>
+    <script src="./app.js?v=12"></script>
+  </body>
+</html>

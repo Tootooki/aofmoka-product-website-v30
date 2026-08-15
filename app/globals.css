@@ -1,0 +1,430 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "AOFMOKA Font 4";
+  src: url("/fonts/aofmoka-font4-web.woff2?v=6") format("woff2");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --line: clamp(8px, 0.65vw, 12px);
+  --radius: clamp(24px, 3vw, 52px);
+  --type-size: clamp(11px, 0.92vw, 15px);
+  --header-height: calc(var(--type-size) + (var(--line) * 4));
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "AOFMOKA Font 4";
+  font-size: var(--type-size);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--white);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: var(--white);
+  color: var(--black);
+  font-family: "AOFMOKA Font 4";
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+a,
+button {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.site-header {
+  position: sticky;
+  z-index: 100;
+  top: 0;
+  height: var(--header-height);
+  padding: var(--line);
+  background: var(--white);
+}
+
+.site-header::after {
+  position: absolute;
+  top: calc(100% - var(--line));
+  right: 0;
+  left: 0;
+  height: clamp(40px, 3.5vw, 60px);
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 1) 12%,
+    rgba(255, 255, 255, 0.995) 20%,
+    rgba(255, 255, 255, 0.98) 28%,
+    rgba(255, 255, 255, 0.94) 36%,
+    rgba(255, 255, 255, 0.84) 46%,
+    rgba(255, 255, 255, 0.68) 58%,
+    rgba(255, 255, 255, 0.48) 69%,
+    rgba(255, 255, 255, 0.29) 79%,
+    rgba(255, 255, 255, 0.14) 87%,
+    rgba(255, 255, 255, 0.055) 93%,
+    rgba(255, 255, 255, 0.012) 98%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease-out;
+  will-change: opacity;
+}
+
+.site-header-scrolled::after {
+  opacity: 1;
+}
+
+.header-bar {
+  display: flex;
+  width: 100%;
+  height: calc(var(--header-height) - (var(--line) * 2));
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--black);
+}
+
+.header-logo {
+  display: block;
+  width: auto;
+  height: var(--type-size);
+  overflow: visible;
+  border-radius: 999px;
+}
+
+.header-logo img {
+  width: auto;
+  height: var(--type-size);
+}
+
+main {
+  padding: 0 var(--line) var(--line);
+  background: var(--white);
+}
+
+.collection {
+  padding: calc(var(--line) * 2);
+  background: var(--white);
+  color: var(--black);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: calc(var(--line) * 2);
+  row-gap: calc(var(--line) * 2);
+}
+
+.product-card {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  appearance: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  outline: 0;
+  overflow: visible;
+  background: transparent;
+  color: var(--black);
+}
+
+.product-card:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 4px;
+}
+
+.product-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.12;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: inherit;
+  object-fit: contain;
+}
+
+.product-meta {
+  display: grid;
+  min-height: calc(var(--type-size) * 2.5);
+  place-items: center;
+  padding-block: calc(var(--line) * 0.5);
+}
+
+.product-meta h2 {
+  display: block;
+  width: 100%;
+  margin: 0;
+  overflow: visible;
+  font-family: "AOFMOKA Font 4";
+  font-size: var(--type-size);
+  font-weight: 900;
+  line-height: normal;
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.product-card:hover h2,
+.product-card:focus-visible h2 {
+  text-decoration: none;
+}
+
+.size-popover {
+  position: fixed;
+  z-index: 300;
+  width: min(600px, calc(100vw - 24px));
+  padding: var(--line);
+  border-radius: var(--radius);
+  background: var(--black);
+  color: var(--white);
+  transform-origin: top left;
+}
+
+.size-popover-open {
+  animation: size-popover-enter 220ms cubic-bezier(0.2, 0.85, 0.3, 1.15) both;
+}
+
+.size-popover-closing {
+  pointer-events: none;
+  animation: size-popover-exit 180ms cubic-bezier(0.55, 0, 1, 0.45) both;
+}
+
+.popover-label {
+  display: grid;
+  min-height: calc(var(--type-size) * 3.25);
+  place-items: center;
+  padding: 0 calc(var(--line) * 0.5) var(--line);
+  color: var(--white);
+  font-family: "AOFMOKA Font 4";
+  font-weight: 900;
+  line-height: normal;
+  text-align: center;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.popover-badge-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--line) * 0.6);
+  transform: translateY(calc(var(--type-size) * -0.35));
+}
+
+.popover-prefix {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.amazon-lockup {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+  width: auto;
+  height: var(--type-size);
+}
+
+.amazon-word {
+  width: auto;
+  max-width: none;
+  height: var(--type-size);
+}
+
+.amazon-smile {
+  position: absolute;
+  top: calc(var(--type-size) * 0.92);
+  left: 12%;
+  width: 76%;
+  max-width: none;
+  height: auto;
+}
+
+.popover-sizes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--line);
+}
+
+.popover-sizes a {
+  display: grid;
+  min-width: 0;
+  min-height: clamp(52px, 4vw, 64px);
+  place-items: center;
+  padding: 0 calc(var(--line) * 0.5);
+  overflow: visible;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--black);
+  font-family: "AOFMOKA Font 4";
+  font-size: var(--type-size);
+  font-weight: 900;
+  line-height: normal;
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.popover-sizes a:hover,
+.popover-sizes a:focus-visible,
+.popover-sizes a:active {
+  outline: 0;
+  background: var(--black);
+  color: var(--white);
+  text-decoration: none;
+}
+
+@keyframes size-popover-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes size-popover-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+  }
+}
+
+@keyframes size-popover-enter-mobile {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 10px)) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes size-popover-exit-mobile {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 8px)) scale(0.92);
+  }
+}
+
+@media (max-width: 1320px) {
+  :root {
+    --type-size: clamp(11px, 1.15vw, 15px);
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  :root {
+    --type-size: clamp(11px, 1.7vw, 15px);
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --line: 8px;
+    --radius: 28px;
+    --type-size: clamp(5px, calc(2.0202vw - 0.97px), 11px);
+  }
+
+  .collection {
+    padding: calc(var(--line) * 1.5);
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--line);
+    row-gap: var(--line);
+  }
+
+  .size-popover {
+    top: 50% !important;
+    left: 50% !important;
+    width: min(300px, calc(100vw - 32px));
+    transform: translate(-50%, -50%);
+    transform-origin: center;
+  }
+
+  .size-popover-open {
+    animation-name: size-popover-enter-mobile;
+  }
+
+  .size-popover-closing {
+    animation-name: size-popover-exit-mobile;
+  }
+
+  .popover-sizes a {
+    padding-inline: calc(var(--line) * 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
